@@ -1,0 +1,623 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
+<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.428571; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+.md-url, a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+img:not([height]) { height: auto; }
+button, input, select, textarea { color: inherit; font-style: inherit; font-variant-caps: inherit; font-weight: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-size-adjust: inherit; font-kerning: inherit; font-variant-alternates: inherit; font-variant-ligatures: inherit; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-variant-position: inherit; font-variant-emoji: inherit; font-feature-settings: inherit; font-optical-sizing: inherit; font-variation-settings: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+svg sub, svg sup { position: static; }
+.nodeLabel p { padding-right: 2px; padding-left: 2px; }
+.typora-export .nodeLabel p { padding-right: 0px; padding-left: 0px; }
+foreignObject { overflow: visible; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+li p { orphans: 1; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right-width: 0px; border-right-style: none; border-right-color: currentcolor; background-color: inherit; }
+.CodeMirror-linenumber { -webkit-user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; position: relative; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: medium; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom-width: 0px; border-bottom-style: none; border-bottom-color: currentcolor; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: medium; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.mermaid-svg { margin: auto; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.428571rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left-width: 28px; border-left-style: solid; border-left-color: transparent; border-right-width: 28px; border-right-style: solid; border-right-color: transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right-width: 8px; border-right-style: solid; border-right-color: transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left-width: 0.25em; border-left-style: solid; border-left-color: rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+</style>
+<link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&amp;subset=latin,latin-ext' type='text/css' />
+<style type='text/css'  id="style-theme_css">:root {
+    --side-bar-bg-color: #fafafa;
+    --control-text-color: #777;
+}
+
+@include-when-export url(https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext);
+
+/* open-sans-regular - latin-ext_latin */
+  /* open-sans-italic - latin-ext_latin */
+    /* open-sans-700 - latin-ext_latin */
+    /* open-sans-700italic - latin-ext_latin */
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: "Open Sans","Clear Sans", "Helvetica Neue", Helvetica, Arial, 'Segoe UI Emoji', 'SF Pro', sans-serif;
+    color: rgb(51, 51, 51);
+    line-height: 1.6;
+}
+
+#write {
+    max-width: 860px;
+  	margin: 0 auto;
+  	padding: 30px;
+    padding-bottom: 100px;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1024px;
+	}
+}
+
+@media only screen and (min-width: 1800px) {
+	#write {
+		max-width: 1200px;
+	}
+}
+
+#write > ul:first-child,
+#write > ol:first-child{
+    margin-top: 30px;
+}
+
+a {
+    color: #4183C4;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    position: relative;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    line-height: 1.4;
+    cursor: text;
+}
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+    text-decoration: none;
+}
+h1 tt,
+h1 code {
+    font-size: inherit;
+}
+h2 tt,
+h2 code {
+    font-size: inherit;
+}
+h3 tt,
+h3 code {
+    font-size: inherit;
+}
+h4 tt,
+h4 code {
+    font-size: inherit;
+}
+h5 tt,
+h5 code {
+    font-size: inherit;
+}
+h6 tt,
+h6 code {
+    font-size: inherit;
+}
+h1 {
+    font-size: 2.25em;
+    line-height: 1.2;
+    border-bottom: 1px solid #eee;
+}
+h2 {
+    font-size: 1.75em;
+    line-height: 1.225;
+    border-bottom: 1px solid #eee;
+}
+
+/*@media print {
+    .typora-export h1,
+    .typora-export h2 {
+        border-bottom: none;
+        padding-bottom: initial;
+    }
+
+    .typora-export h1::after,
+    .typora-export h2::after {
+        content: "";
+        display: block;
+        height: 100px;
+        margin-top: -96px;
+        border-top: 1px solid #eee;
+    }
+}*/
+
+h3 {
+    font-size: 1.5em;
+    line-height: 1.43;
+}
+h4 {
+    font-size: 1.25em;
+}
+h5 {
+    font-size: 1em;
+}
+h6 {
+   font-size: 1em;
+    color: #777;
+}
+p,
+blockquote,
+ul,
+ol,
+dl,
+table{
+    margin: 0.8em 0;
+}
+li>ol,
+li>ul {
+    margin: 0 0;
+}
+hr {
+    height: 2px;
+    padding: 0;
+    margin: 16px 0;
+    background-color: #e7e7e7;
+    border: 0 none;
+    overflow: hidden;
+    box-sizing: content-box;
+}
+
+li p.first {
+    display: inline-block;
+}
+ul,
+ol {
+    padding-left: 30px;
+}
+ul:first-child,
+ol:first-child {
+    margin-top: 0;
+}
+ul:last-child,
+ol:last-child {
+    margin-bottom: 0;
+}
+blockquote {
+    border-left: 4px solid #dfe2e5;
+    padding: 0 15px;
+    color: #777777;
+}
+blockquote blockquote {
+    padding-right: 0;
+}
+table {
+    padding: 0;
+    word-break: initial;
+}
+table tr {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 0;
+}
+table tr:nth-child(2n),
+thead {
+    background-color: #f8f8f8;
+}
+table th {
+    font-weight: bold;
+    border: 1px solid #dfe2e5;
+    border-bottom: 0;
+    margin: 0;
+    padding: 6px 13px;
+}
+table td {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 6px 13px;
+}
+table th:first-child,
+table td:first-child {
+    margin-top: 0;
+}
+table th:last-child,
+table td:last-child {
+    margin-bottom: 0;
+}
+
+.CodeMirror-lines {
+    padding-left: 4px;
+}
+
+.code-tooltip {
+    box-shadow: 0 1px 1px 0 rgba(0,28,36,.3);
+    border-top: 1px solid #eef2f2;
+}
+
+.md-fences,
+code,
+tt {
+    border: 1px solid #e7eaed;
+    background-color: #f8f8f8;
+    border-radius: 3px;
+    padding: 0;
+    padding: 2px 4px 0px 4px;
+    font-size: 0.9em;
+}
+
+code {
+    background-color: #f3f4f4;
+    padding: 0 2px 0 2px;
+}
+
+.md-fences {
+    margin-bottom: 15px;
+    margin-top: 15px;
+    padding-top: 8px;
+    padding-bottom: 6px;
+}
+
+
+.md-task-list-item > input {
+  margin-left: -1.3em;
+}
+
+@media print {
+    html {
+        font-size: 13px;
+    }
+    pre {
+        page-break-inside: avoid;
+        word-wrap: break-word;
+    }
+}
+
+.md-fences {
+	background-color: #f8f8f8;
+}
+#write pre.md-meta-block {
+	padding: 1rem;
+    font-size: 85%;
+    line-height: 1.45;
+    background-color: #f7f7f7;
+    border: 0;
+    border-radius: 3px;
+    color: #777777;
+    margin-top: 0 !important;
+}
+
+.mathjax-block>.code-tooltip {
+	bottom: .375rem;
+}
+
+.md-mathjax-midline {
+    background: #fafafa;
+}
+
+#write>h3.md-focus:before{
+	left: -1.5625rem;
+	top: .375rem;
+}
+#write>h4.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h5.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h6.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+.md-image>.md-meta {
+    /*border: 1px solid #ddd;*/
+    border-radius: 3px;
+    padding: 2px 0px 0px 4px;
+    font-size: 0.9em;
+    color: inherit;
+}
+
+.md-tag {
+    color: #a7a7a7;
+    opacity: 1;
+}
+
+.md-toc { 
+    margin-top:20px;
+    padding-bottom:20px;
+}
+
+.sidebar-tabs {
+    border-bottom: none;
+}
+
+#typora-quick-open {
+    border: 1px solid #ddd;
+    background-color: #f8f8f8;
+}
+
+#typora-quick-open-item {
+    background-color: #FAFAFA;
+    border-color: #FEFEFE #e5e5e5 #e5e5e5 #eee;
+    border-style: solid;
+    border-width: 1px;
+}
+
+/** focus mode */
+.on-focus-mode blockquote {
+    border-left-color: rgba(85, 85, 85, 0.12);
+}
+
+header, .context-menu, .megamenu-content, footer{
+    font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state{
+    visibility: visible;
+}
+
+.mac-seamless-mode #typora-sidebar {
+    background-color: #fafafa;
+    background-color: var(--side-bar-bg-color);
+}
+
+.mac-os #write{
+    caret-color: AccentColor;
+}
+
+.md-lang {
+    color: #b4654d;
+}
+
+/*.html-for-mac {
+    --item-hover-bg-color: #E6F0FE;
+}*/
+
+#md-notification .btn {
+    border: 0;
+}
+
+.dropdown-menu .divider {
+    border-color: #e5e5e5;
+    opacity: 0.4;
+}
+
+.ty-preferences .window-content {
+    background-color: #fafafa;
+}
+
+.ty-preferences .nav-group-item.active {
+    color: white;
+    background: #999;
+}
+
+.menu-item-container a.menu-style-btn {
+    background-color: #f5f8fa;
+    background-image: linear-gradient( 180deg , hsla(0, 0%, 100%, 0.8), hsla(0, 0%, 100%, 0)); 
+}
+</style>
+<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+<style type='text/css'  id="style-mac-print"> @media print { @page {margin: 0 0 0 0;} body.typora-export {padding-left: 0; padding-right: 0;} #write {padding:0;}}</style>
+
+<title>3_caso_estudio_conclusion</title>
+</head>
+<body class='typora-export'><div class='typora-export-content'>
+<div id='write'  class=''><h1 id='lagunas-bosque-y-península-un-caso-de-estudio-unificado-en-concepción'><span>Lagunas, bosque y península: un caso de estudio unificado en Concepción</span></h1><p><span>2026-12-25 · F. J. Bonet-García · Copia del </span><a href='https://claude.ai/artifact/YZay5X6U59geeGBJdEqyNF'><span>Claude Doc</span></a></p><h2 id='un-solo-caso-tres-espacios'><span>Un solo caso, tres espacios</span></h2><p><span>Las lagunas de Concepción, el bosque de Nonguén y la península de Hualpén son tres piezas de un mismo territorio, unidas por la historia del río Biobío y separadas hoy por la ciudad. Al este, la cordillera de la Costa conserva un bosque en el Parque Nacional Nonguén. Al oeste, la península de Hualpén mantiene bosque, acantilados y humedales frente al océano. Entre ambas se extiende la llanura que construyó el río, y en ella quedan cinco lagunas rodeadas de barrios: Las Tres Pascualas, Lo Méndez, Lo Galindo, Redonda y Lo Custodio.</span></p><p><span>Cada espacio tiene su propio régimen de protección, sus gestores y sus conflictos, y suele estudiarse por separado. No se ha encontrado ningún trabajo que analice los tres juntos. Nuestros objetivos docentes son los siguientes:</span></p><ul><li><p><span>Teóricos:</span></p><ul><li><p><span>Entender los fundamentos de la teoría de sistemas complejos.</span></p></li><li><p><span>Aprender a interpretar la realidad como un sistema complejo que combina componentes naturales y sociales (socioecosistema)</span></p></li></ul></li><li><p><span>Instrumentales:</span></p><ul><li><p><span>Aprender técnicas de caracterización de la realidad biofísica usando herramientas geoespaciales (SIG, teledetección, análisis espacial, etc.) siguiendo los conceptos aportados por la teoría de sistemas.</span></p></li><li><p><span>Aprender técnicas de integración de componentes (estructurales, funcionales y composicionales) de los socioecosistemas para abordar retos complejos.</span></p></li></ul></li></ul><p><span>Los objetivos anteriores se aplicarán sobre el caso de estudio descrito en este texto. Aún no se han definido las preguntas concretas que se abordarán.</span></p><h2 id='características-físicas-y-origen'><span>Características físicas y origen</span></h2><p><span>El relieve se explica por dos procesos: las fallas que levantaron y hundieron bloques, y el río que rellenó el espacio entre ellos. La costa de Concepción es una </span><a href='https://revistas.ucsc.cl/index.php/biologiapesquera/article/download/2530/1734/6257'><span>fosa tectónica</span></a><span> situada entre la cordillera de la Costa y los bloques elevados del litoral (Ilabaca, 1989).</span></p><p><img src="3_caso_estudio_conclusion/corte_peninsula_llanura_cordillera.svg" alt="Corte esquemático de oeste a este: península de Hualpén, llanura del Biobío con las lagunas y la ciudad, y cordillera de Nonguén"></p><p><span>Corte esquemático de oeste a este, sin escala. Esquema propio.</span></p><p><strong><span>Nonguén, la montaña.</span></strong><span> El parque ocupa unas 3.037 ha en la cordillera de la Costa. Junto a la ciudad, esta cordillera es de </span><a href='http://www.redalyc.org/articulo.oa?id=19608106'><span>granito paleozoico muy meteorizado</span></a><span> (Mardones y Vidal, 2001). De sus laderas nace el estero Nonguén, que desemboca en el río Andalién.</span></p><p><strong><span>Cómo cruzan la ciudad.</span></strong><span> Los dos cauces van a cielo abierto y muy modificados por obras contra las inundaciones; </span><a href='https://www.openstreetmap.org/way/369285262'><span>OpenStreetMap</span></a><span> no recoge tramos soterrados en ninguno. El estero atraviesa los barrios del valle de Nonguén y Collao. En sus últimos 2,2 km es un </span><a href='https://tesis.ucsc.cl/bitstreams/d2c7cc82-ba2d-4859-a024-026d94305c73/download'><span>canal con taludes revestidos de hormigón</span></a><span>, y en parte también el lecho; en 2016 solo quedaban algunos árboles aguas arriba, junto al puente Lautaro.</span></p><p><span>El Andalién bordea la ciudad por el norte, hoy entre barrios. Las obras lo </span><a href='https://tesis.ucsc.cl/bitstreams/79d93e35-f6e1-4420-a929-26666c2c9a23/download'><span>ensancharon y le dieron sección trapezoidal</span></a><span> en el sector de Cosmito, donde un meandro desapareció y otro se modificó. No se ha encontrado ninguna protección legal de las riberas urbanas de estos dos cauces.</span></p><p><strong><span>Hualpén, la isla.</span></strong><span> La península está formada por </span><a href='https://dialnet.unirioja.es/descarga/articulo/9706288.pdf'><span>esquistos y filitas</span></a><span>, rocas más antiguas y distintas de las de la llanura. Cuando el mar subió, hace entre 8.000 y 4.000 años, quedó separada del continente y fue una isla (Francois et al., 2024).</span></p><p><strong><span>Las lagunas, la llanura.</span></strong><span> El Biobío depositó más de </span><a href='http://www.redalyc.org/articulo.oa?id=19608106'><span>80 m de arenas negras</span></a><span> de origen volcánico y abrió canales hacia las bahías de San Vicente y Concepción y hacia el Andalién. En este último paleocanal están Las Tres Pascualas, Lo Galindo y Lo Méndez (Mardones y Vidal, 2001). Laguna Redonda es distinta: se atribuye a un </span><a href='https://doi.org/10.3856/vol44-issue2-fulltext-12'><span>hundimiento tectónico</span></a><span>, tiene unos 14 m de profundidad y es la única profunda de las cuatro estudiadas (Almanza-Marroquín et al., 2016). No se ha encontrado una fuente sobre el origen de Lo Custodio.</span></p><p><strong><span>Lo que los conecta.</span></strong><span> Leídas juntas, estas fuentes indican que la llanura unió la antigua isla con el continente. Las lagunas testimonian ese proceso: ocupan los cauces que el río abandonó en el terreno que hoy enlaza Hualpén con la cordillera. La ciudad llegó mucho después, cuando se trasladó aquí tras el terremoto y maremoto de 1751. No desconectó las lagunas del río, pero se construyó sobre esa unión.</span></p><h2 id='ecología'><span>Ecología</span></h2><p><span>Los tres espacios funcionan de manera distinta, y eso condiciona las plantas y los animales que viven en cada uno. El agua es el vínculo mejor documentado entre dos de ellos, Nonguén y las lagunas.</span></p><h3 id='funcionamiento-ecológico'><span>Funcionamiento ecológico</span></h3><p><strong><span>En Nonguén manda la ladera.</span></strong><span> El bosque protege el suelo de la cabecera y regula el agua que baja por el estero. En su tramo alto conserva buen estado, mientras que el bajo es urbano y recibe contaminación orgánica. Los peces lo reflejan: un estudio de un año encontró </span><a href='https://investigadores.anid.cl/es/public_search/work?id=114852'><span>cuatro especies en la parte alta y diez en la desembocadura</span></a><span> (Habit et al., 2003).</span></p><p><strong><span>En las lagunas manda la cuenca urbana.</span></strong><span> Son cuerpos pequeños que concentran lo que llega de las calles. En Lo Galindo, los colectores de aguas lluvias multiplican hasta por diez la relación entre la cuenca y el lago. Redonda se estratifica en verano y se queda sin oxígeno en el fondo; Las Tres Pascualas, Lo Méndez y Lo Galindo son someras y se mezclan todo el año (</span><a href='https://doi.org/10.3856/vol44-issue2-fulltext-12'><span>Almanza-Marroquín et al., 2016</span></a><span>).</span></p><p><strong><span>En Hualpén manda el contacto entre mar y tierra.</span></strong><span> El clima mediterráneo se suaviza por la influencia oceánica, y en pocas hectáreas conviven bosque, matorral, dunas, acantilados y humedales. Laguna Verde se formó hace unos </span><a href='https://dialnet.unirioja.es/descarga/articulo/9706288.pdf'><span>6.800 años, cuando las dunas cerraron una pequeña cuenca</span></a><span>. Tiene agua permanente desde hace unos 4.000 (Francois et al., 2024).</span></p><p><strong><span>La fauna responde al hábitat.</span></strong><span> En Nonguén, la mayor diversidad de aves y mamíferos se asocia al </span><a href='https://repositorio.udec.cl/handle/11594/9725'><span>bosque nativo</span></a><span>, no a las zonas con árboles exóticos (Saavedra, 2024). Las lagunas son un refugio de aves acuáticas dentro de la ciudad. En Hualpén, el pingüino de Humboldt usa </span><a href='https://repositorio.udec.cl/handle/11594/13346'><span>cinco sitios de la península</span></a><span> y abunda más en verano (Ibáñez, 2025).</span></p><p><strong><span>Las perturbaciones se repiten.</span></strong><span> Tres de ellas actúan en más de un espacio:</span></p><ul><li><p><strong><span>Sustitución de la vegetación.</span></strong><span> El polen de pino aparece en los sedimentos de Laguna Verde </span><a href='https://dialnet.unirioja.es/descarga/articulo/9706288.pdf'><span>hacia 1850</span></a><span>. En 1881 había pinos en los cerros de Concepción y en la desembocadura del Biobío (Francois et al., 2024). Hoy los pinos y eucaliptos rodean Nonguén y ocupan parte de Hualpén.</span></p></li><li><p><strong><span>Plantas invasoras.</span></strong><span> La zarzamora se registra en Laguna Verde y en las lagunas urbanas.</span></p></li><li><p><strong><span>Animales domésticos e introducidos.</span></strong><span> Los perros </span><a href='https://www.theclinic.cl/2024/06/06/pudu-fue-encontrado-muerto-en-parque-nacional-nonguen-fue-atacado-por-perros/'><span>matan pudúes</span></a><span> en Nonguén, y en las lagunas hay tortugas y peces introducidos. En el estero Nonguén vive la </span><a href='https://doi.org/10.4067/s0717-65382002000200007'><span>trucha arcoíris</span></a><span>, también introducida.</span></p></li></ul><h3 id='conexiones-ecológicas'><span>Conexiones ecológicas</span></h3><figure class='table-figure'><table><thead><tr><th><span>Vínculo</span></th><th><span>Espacios</span></th><th><span>Solidez</span></th></tr></thead><tbody><tr><td><span>Río Andalién como receptor común: directo desde el estero Nonguén y por colector desde Lo Galindo</span></td><td><span>Nonguén y lagunas</span></td><td><span>Alta para el estero; media para Lo Galindo (</span><a href='https://es.wikipedia.org/wiki/Laguna_Lo_Galindo'><span>Wikipedia</span></a><span>, que cita al Centro EULA)</span></td></tr><tr><td><span>Gradiente de urbanización en humedales: naturalidad de 0,67 en Laguna Verde y 0,04 en Paicaví, junto a las lagunas</span></td><td><span>Hualpén y llanura urbana</span></td><td><span>Alta (</span><a href='https://doi.org/10.4067/S0718-34022015000200010'><span>Rojas et al., 2015</span></a><span>)</span></td></tr><tr><td><span>Fauna acuática comparada: diferencias significativas en la abundancia de ácaros entre cuatro lagunas y Laguna Verde</span></td><td><span>Hualpén y lagunas</span></td><td><span>Media (</span><a href='https://repositorio.udec.cl/items/9a7594d0-08d2-45c9-9a7f-a0952a2736b2'><span>tesis de 2015</span></a><span>; solo leído el resumen)</span></td></tr><tr><td><span>Movimiento de aves entre humedales</span></td><td><span>Los tres</span></td><td><span>Hipótesis: no se han encontrado censos ni seguimientos</span></td></tr></tbody></table></figure><p><span>No hay conexión hídrica actual documentada entre Hualpén y los otros dos espacios. Su vínculo con ellos es de origen, de especies y de presión urbana.</span></p><h3 id='composición-flora-y-fauna'><span>Composición: flora y fauna</span></h3><p><span>Nonguén y Hualpén guardan dos bosques diferentes en los extremos de la misma zona de transición, entre el clima mediterráneo y el templado. Las lagunas, entre ambos, conservan solo la vegetación de orilla. La fauna cambia con ellos: animales de bosque en Nonguén, aves acuáticas en las lagunas y fauna marina en Hualpén.</span></p><p><strong><span>Nonguén: bosque caducifolio.</span></strong><span> Es uno de los mayores restos del bosque caducifolio de Concepción, dominado por roble (</span><em><span>Nothofagus obliqua</span></em><span>) y acompañado de árboles esclerófilos. Este bosque cubría la cordillera de la Costa en la región y fue sustituido por </span><a href='https://revistas.udec.cl/index.php/gayana_botanica/article/view/4013'><span>cultivos y plantaciones forestales</span></a><span> (Fuentes et al., 2017). En 2019 se citaban en el parque </span><a href='https://paginav.cl/2019/01/29/nonguen-los-esfuerzos-para-conservar-una-reserva-nacional-inserta-en-el-gran-concepcion/'><span>97 plantas nativas</span></a><span>.</span></p><p><strong><span>Fauna de Nonguén.</span></strong><span> Se citan </span><a href='https://paginav.cl/2019/01/29/nonguen-los-esfuerzos-para-conservar-una-reserva-nacional-inserta-en-el-gran-concepcion/'><span>105 especies de vertebrados terrestres</span></a><span>: 68 aves, 22 mamíferos, 8 reptiles y 7 anfibios. Destacan el pudú, la güiña y el monito del monte. Un muestreo de ADN ambiental detectó además el </span><a href='https://www.latercera.com/que-pasa/noticia/cangrejo-tigre-coipo-y-un-animal-no-descrito-con-pcr-identifican-casi-200-especies-en-el-biobio/CGRIHFHVLFGP7K4KPO4IHTXVPQ/'><span>cangrejo tigre</span></a><span> (</span><em><span>Aegla concepcionensis</span></em><span>), exclusivo de la región y en peligro.</span></p><p><strong><span>Lagunas: totorales y orillas transformadas.</span></strong><span> No se ha encontrado un inventario de plantas por laguna. Los registros de ciencia ciudadana incluyen zarzamora, aromos y retama, todas exóticas.</span></p><p><strong><span>Fauna de las lagunas.</span></strong><span> Destacan las aves acuáticas: taguas, zampullines, garzas, patos y cisne de cuello negro. En la base de datos GBIF hay registradas 76 especies de aves en Lo Galindo, 62 en Lo Méndez, 57 en Redonda, 56 en Las Tres Pascualas y 16 en Lo Custodio. Estas cifras incluyen aves urbanas y dependen de cuánta gente observa, así que no sirven para ordenar las lagunas por riqueza.</span></p><p><strong><span>Hualpén: bosque esclerófilo costero.</span></strong><span> Dominan peumo, litre y boldo. El olivillo, el ulmo y el canelo son acompañantes menos abundantes, aunque el olivillo y el canelo llegan a dominar junto al humedal. Hoy </span><a href='https://dialnet.unirioja.es/descarga/articulo/9706288.pdf'><span>no hay </span><em><span>Nothofagus</span></em></a><span> en la cuenca de Laguna Verde (Francois et al., 2024). La Estación de Biología Terrestre de la Universidad de Concepción reúne </span><a href='https://revistas.udec.cl/index.php/gayana_botanica/article/view/3772'><span>294 especies: 71 endémicas, 124 nativas no endémicas y 99 introducidas</span></a><span> (Moreno-Chacón et al., 2018).</span></p><p><strong><span>Fauna de Hualpén.</span></strong><span> Hay pingüinos, cormoranes, lobos marinos y chungungos (</span><em><span>Lontra felina</span></em><span>). En Chome, el chungungo se alimenta </span><a href='https://doi.org/10.4067/s0718-19572009000200014'><span>junto a la caleta de pescadores</span></a><span>, un ejemplo de fauna y uso humano en el mismo lugar (Badilla y George-Nascimento, 2009).</span></p><p><strong><span>Especies compartidas.</span></strong></p><ul><li><p><strong><span>El coipo</span></strong><span> (</span><em><span>Myocastor coypus</span></em><span>), roedor semiacuático nativo, está citado en los tres espacios. Es un buen candidato para estudiar si hay conexión entre ellos.</span></p></li><li><p><strong><span>El monito del monte</span></strong><span> se cita en Nonguén y en Hualpén, dos bosques separados hoy por la ciudad.</span></p></li><li><p><strong><span>El pitao</span></strong><span> (</span><em><span>Pitavia punctata</span></em><span>), en peligro, está en la estación biológica de Hualpén y se cita también en Nonguén. El queule (</span><em><span>Gomortega keule</span></em><span>), también en peligro, está confirmado en Hualpén.</span></p></li></ul><p><span>Que una especie esté en varios sitios no prueba que sus poblaciones estén conectadas. Para saberlo harían falta seguimientos o estudios genéticos.</span></p><h2 id='estado-de-conservación'><span>Estado de conservación</span></h2><p><span>La protección legal y el estado ecológico no van juntos. Entre 1975 y 2000 el área metropolitana perdió por urbanización </span><a href='https://doi.org/10.1016/j.biocon.2005.05.015'><span>1.734 ha de humedales, el 23 % de los que tenía</span></a><span> (Pauchard et al., 2006).</span></p><figure class='table-figure'><table><thead><tr><th>&nbsp;</th><th><span>Lagunas</span></th><th><span>Nonguén</span></th><th><span>Hualpén</span></th></tr></thead><tbody><tr><td><span>Protección</span></td><td><span>Ninguna declarada humedal urbano, según lo encontrado; les alcanza la ordenanza municipal de humedales de 2023</span></td><td><span>Parque nacional desde 2021</span></td><td><span>Santuario de la naturaleza desde 1976</span></td></tr><tr><td><span>Suelo</span></td><td><span>Orillas urbanas</span></td><td><span>Público</span></td><td><span>Mayoritariamente privado</span></td></tr><tr><td><span>Estado</span></td><td><span>Eutrofización avanzada en las cuatro estudiadas</span></td><td><span>Bosque bien conservado, con zonas quemadas y exóticas</span></td><td><span>Muy desigual: la riqueza nativa se concentra en la estación biológica</span></td></tr><tr><td><span>Presión principal</span></td><td><span>Nutrientes y aguas residuales</span></td><td><span>Fuego y aislamiento</span></td><td><span>Urbanización y especies introducidas</span></td></tr></tbody></table></figure><p><strong><span>Lagunas.</span></strong><span> Lo Galindo es la más degradada, con 0,3 m de transparencia media, y Redonda la menos, con 2,5 m. Hay metales pesados en los sedimentos y bacterias fecales en el agua (</span><a href='https://doi.org/10.3856/vol44-issue2-fulltext-12'><span>Almanza-Marroquín et al., 2016</span></a><span>). Los datos son de 2011-2013 y </span><a href='https://www.diarioconcepcion.cl/ciudad/2026/01/08/gran-concepcion-no-existe-un-programa-particular-para-el-monitoreo-de-lagunas-urbanas.html'><span>no existe un programa de seguimiento permanente</span></a><span>.</span></p><p><strong><span>Nonguén.</span></strong><span> El incendio de enero de 2026 afectó a 308 ha, 198 de ellas con daño directo. La restauración empezó en agosto con </span><a href='https://www.conaf.cl/comenzo-la-restauracion-ecologica-del-parque-nacional-nonguen/'><span>unas 4,7 ha</span></a><span>. La experiencia del incendio de 2020 aconseja prudencia: </span><a href='https://repositorio.udec.cl/handle/11594/11446'><span>donde la perturbación fue mayor, sobrevivieron menos plantas</span></a><span> (Hernández, 2023).</span></p><p><strong><span>Hualpén.</span></strong><span> En 20 transectos se hallaron 90 especies de plantas, el 22 % introducidas. El </span><a href='https://revistas.udec.cl/index.php/gayana_botanica/article/view/4013'><span>80 % de las nativas</span></a><span> se localiza principalmente en la estación biológica, donde se limita el paso y se retiran exóticas (Fuentes et al., 2017). Es decir, ser santuario no ha bastado: el resultado parece depender de la gestión directa.</span></p><p><strong><span>Lo que los conecta.</span></strong><span> En el conjunto, la naturalidad disminuye al acercarse a la ciudad. Lo mejor conservado queda en los extremos y lo más alterado en el centro, justo donde debería estar el puente entre ambos.</span></p><h2 id='conexión-con-el-territorio'><span>Conexión con el territorio</span></h2><p><span>Los penquistas han usado los tres espacios para lo mismo, obtener agua y pasear, aunque hoy los gestionen instituciones diferentes.</span></p><p><strong><span>El agua.</span></strong><span> En 1911 se expropiaron </span><a href='https://paginav.cl/2019/01/29/nonguen-los-esfuerzos-para-conservar-una-reserva-nacional-inserta-en-el-gran-concepcion/'><span>29 predios en Nonguén</span></a><span> para asegurar el agua potable; el parque nace de esa decisión. Un siglo después, tras el terremoto de 2010, se estima que </span><a href='https://doi.org/10.3856/vol44-issue2-fulltext-12'><span>el 70 % de los habitantes</span></a><span> de Concepción recurrió a las lagunas mientras no hubo suministro (Almanza-Marroquín et al., 2016). Una fuente se protegió por el agua que daba, y las otras se usaron cuando esa red falló.</span></p><p><strong><span>El paseo.</span></strong><span> En el siglo XIX, el entorno del molino Puchacay, en el estero Nonguén, fue uno de los </span><a href='https://doi.org/10.12795/ppa.2025.i33.03'><span>primeros paseos de la ciudad</span></a><span>. Después llegaron los clubes de regatas de Las Tres Pascualas (1901) y Lo Méndez (1919) (Catrón y Galindo, 2025). En 1917, Pedro del Río Zañartu legó a Concepción </span><a href='https://www.archivohistoricoconcepcion.cl/minisitios/arte-y-cultura-2/parque_museo_pedro_del_rio_zanartu/'><span>su fundo de Hualpén</span></a><span>, hoy un parque de más de 500 ha. En dos décadas, la ciudad ganó para el ocio parte de la llanura y de la costa.</span></p><p><strong><span>El plan.</span></strong><span> El plan regulador de 1960 propuso un </span><a href='https://doi.org/10.12795/ppa.2025.i33.03'><span>anillo verde</span></a><span> que uniera las lagunas con los cerros y la ribera del Biobío. No se completó. Hoy se prevé un Parque Interlagunas entre Redonda y Lo Méndez, a través del humedal Paicaví.</span></p><p><strong><span>La pertenencia.</span></strong><span> Las lagunas tienen un fuerte valor simbólico, con la leyenda de Las Tres Pascualas, y un arraigo de barrio. Nonguén moviliza a organizaciones y municipios. Hualpén combina la excursión con la protesta: su alcalde habla de </span><a href='https://www.biobiochile.cl/noticias/opinion/columnas-bbcl/2025/03/31/el-santuario-de-la-naturaleza-en-venta-el-estado-debe-actuar-ahora-en-hualpen.shtml'><span>más de 10.000 firmas</span></a><span> para que el Estado compre el fundo Ramuntcho. No se ha encontrado ninguna encuesta que mida el arraigo a estos espacios.</span></p><p><strong><span>Lo que los conecta.</span></strong><span> Una hipótesis merece comprobarse: si las lagunas se degradan, parte del ocio se desplaza a Nonguén y Hualpén. Aumentaría entonces la presión sobre ellos, y quien no puede desplazarse perdería la naturaleza que tiene más cerca.</span></p><h2 id='conflictos'><span>Conflictos</span></h2><p><span>El conflicto de fondo es común: la expansión urbana compite por el mismo suelo que sostiene a los tres espacios. Cambia la forma en que se manifiesta.</span></p><p><strong><span>En la llanura, construir o conservar.</span></strong><span> El caso más visible es el humedal Paicaví, situado entre las lagunas. Fue </span><a href='https://www.diariooficial.interior.gob.cl/publicaciones/2023/05/09/43546/01/2310951.pdf'><span>declarado humedal urbano en 2023</span></a><span>. El </span><a href='https://3ta.cl/noticias/tribunal-ambiental-fallo-en-causas-sobre-humedal-urbano-paicavi-tucapel-bajo-ubicado-en-concepcion/'><span>Tribunal Ambiental</span></a><span> anuló la declaración en los predios de varias empresas y en abril de 2026 se aprobaron allí </span><a href='https://www.tvu.cl/prensa/2026/04/05/aprueban-construccion-de-19-edificios-ubicados-en-el-humedal-paicavi-de-concepcion.html'><span>19 edificios</span></a><span>. En las lagunas, el choque es entre usos: sirven de desagüe pluvial y a la vez se quieren como parque y hábitat.</span></p><p><strong><span>En Nonguén, lo que llega de fuera.</span></strong><span> Preocupan los incendios, la tala, los perros y la caza clandestina. Los municipios de Concepción, Chiguayante y Hualqui se oponen, con organizaciones sociales e indígenas, a la </span><a href='https://www.diarioconcepcion.cl/ciudad/2026/10/17/proyecto-electrico-itahue-hualqui-reclamaciones-ambientales.html'><span>línea eléctrica Itahue-Hualqui</span></a><span>. El asunto estaba en el Tribunal Ambiental en octubre de 2026.</span></p><p><strong><span>En Hualpén, quién decide sobre un suelo privado.</span></strong><span> Un loteo de 167 ha </span><a href='https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2021/04/29/empresa-que-buscaba-lotear-y-urbanizar-en-santuario-de-la-naturaleza-de-hualpen-desiste-de-proyecto.shtml'><span>se retiró en 2021</span></a><span> y el fundo Ramuntcho salió a la venta en 2025. El plan de manejo </span><a href='https://www.terram.cl/venta-de-terreno-fundo-ramuntcho-reabre-debate-sobre-preservacion-en-el-santuario-de-la-naturaleza-de-hualpen/'><span>seguía sin terminar ese año</span></a><span>. Hay además familias sin tenencia regularizada en las caletas y construcciones en la playa que el municipio </span><a href='https://www.diarioconcepcion.cl/ciudad/2026/11/30/particulares-construyen-zona-enfermeria-y-salvavidas-en-ramuntcho-municipalidad-solicito-su-demolicion.html'><span>ordenó retirar</span></a><span> en 2026.</span></p><p><strong><span>Lo que los conecta.</span></strong></p><ul><li><p><strong><span>Las inundaciones.</span></strong><span> La cuenca del Andalién, que recibe al estero Nonguén, sufrió </span><a href='https://doi.org/10.3390/su9020195'><span>21 inundaciones entre 1960 y 2010</span></a><span>. En su tramo bajo, la superficie construida pasó de 408 ha en 1943 a 1.865 ha en 2011 (Rojas et al., 2017). Los bordes de las lagunas están entre los terrenos </span><a href='http://www.redalyc.org/articulo.oa?id=19608106'><span>más expuestos al anegamiento</span></a><span> (Mardones y Vidal, 2001).</span></p></li><li><p><strong><span>Los actores.</span></strong><span> Pocos actúan en más de un espacio. El municipio de Concepción interviene en las lagunas y en Nonguén, y la Universidad de Concepción investiga en los tres. Ningún organismo identificado gestiona el conjunto.</span></p></li></ul><h2 id='retos-socioecológicos'><span>Retos socioecológicos</span></h2><p><span>El reto común es mantener la naturaleza y su uso ciudadano en un territorio que la ciudad ha dividido. Se puede concretar en cinco preguntas, cada una abordable con análisis espacial.</span></p><ol start='' ><li><p><strong><span>Conectar.</span></strong><span> ¿Pueden las lagunas, los humedales y los esteros servir de paso entre Nonguén y Hualpén? En Chile central, el principal desafío de conservación es </span><a href='https://doi.org/10.1007/978-3-031-82206-3_26'><span>aumentar la conexión entre fragmentos aislados</span></a><span> (Pauchard et al., 2025). Aquí habría que probarlo con especies concretas, como el coipo o las aves acuáticas.</span></p></li><li><p><strong><span>Cuidar el agua de la ladera al mar.</span></strong><span> ¿Qué cambios en la cuenca del Andalién reducirían a la vez las inundaciones y la contaminación? Lo que se haga en la cabecera de Nonguén se nota aguas abajo.</span></p></li><li><p><strong><span>Convivir con el fuego.</span></strong><span> ¿Dónde restaurar primero en Nonguén y cómo ordenar su borde, entre plantaciones y barrios?</span></p></li><li><p><strong><span>Gobernar a la escala adecuada.</span></strong><span> ¿Cómo coordinar un parque estatal, un santuario de suelo mayoritariamente privado y unas lagunas urbanas? Los procesos ecológicos cruzan los límites de comunas y organismos.</span></p></li><li><p><strong><span>Repartir el acceso.</span></strong><span> ¿Quién llega a pie a un espacio natural y quién no? Las lagunas son la naturaleza más cercana para muchos barrios, y también la más degradada.</span></p></li></ol><p><span>Los cinco retos se influyen entre sí. Una hipótesis de trabajo es que exista este bucle: más ciudad en los bordes, espacios más aislados y degradados, menos uso y arraigo, menos presión social para protegerlos, y más ciudad en los bordes. El caso ofrece un contraejemplo, porque en Hualpén la amenaza de urbanizar vino acompañada de movilización ciudadana. Averiguar cuándo ocurre una cosa u otra es una buena pregunta para el curso.</span></p><h2 id='contraste-con-la-literatura'><span>Contraste con la literatura</span></h2><p><span>La revisión corrigió, matizó o completó ocho puntos de las dos conversaciones de partida.</span></p><figure class='table-figure'><table><thead><tr><th><span>Decían las conversaciones</span></th><th><span>Dice la literatura</span></th><th><span>Fuente</span></th></tr></thead><tbody><tr><td><span>Hualpén se relaciona con las lagunas porque está junto a la desembocadura</span></td><td><span>Fue una isla en el Holoceno medio, y la llanura del Biobío la une al continente</span></td><td><span>Francois et al., 2024; Ilabaca, 1989</span></td></tr><tr><td><span>Las lagunas ocupan antiguos cauces del Biobío, sin más detalle</span></td><td><span>Tres están en el paleocanal que iba hacia el Andalién, el río que recibe al estero Nonguén</span></td><td><span>Mardones y Vidal, 2001</span></td></tr><tr><td><span>Hualpén tiene bosque de olivillo, peumo y boldo</span></td><td><span>Dominan peumo, litre y boldo; el olivillo es acompañante, salvo junto al humedal</span></td><td><span>Francois et al., 2024</span></td></tr><tr><td><span>Nonguén es el último fragmento importante del bosque caducifolio de Concepción</span></td><td><span>Es uno de los mayores; no se encontró un inventario que permita llamarlo el último</span></td><td><a href='https://en.wikipedia.org/wiki/Nongu%C3%A9n_National_Park'><span>Wikipedia</span></a><span>, que cita el plan de manejo</span></td></tr><tr><td><span>La mortandad masiva de peces ocurrió en Laguna Redonda</span></td><td><span>Hubo mortandades también en Las Tres Pascualas y Lo Galindo</span></td><td><span>Almanza-Marroquín et al., 2016</span></td></tr><tr><td><span>La vegetación de Hualpén se describía sin diferencias internas</span></td><td><span>La riqueza de plantas nativas se concentra en la estación biológica</span></td><td><span>Fuentes et al., 2017</span></td></tr><tr><td><span>Las inundaciones se ilustraban solo con la de 2006</span></td><td><span>Hubo 21 entre 1960 y 2010 en la cuenca del Andalién</span></td><td><span>Rojas et al., 2017</span></td></tr><tr><td><span>Las lagunas y Nonguén se unen por el agua de 1911 y 2010</span></td><td><span>También por los paseos del siglo XIX, con el molino Puchacay en el estero Nonguén</span></td><td><span>Catrón y Galindo, 2025</span></td></tr></tbody></table></figure><p><strong><span>Las fuentes discrepan en tres puntos.</span></strong></p><ul><li><p><strong><span>Laguna Verde.</span></strong><span> Rojas et al. (2015) la relacionan con un paleocauce del Biobío; Francois et al. (2024), con el cierre por dunas. Se ha seguido a estos últimos, que la estudiaron con sondeos y dataciones.</span></p></li><li><p><strong><span>Bosque caducifolio en Hualpén.</span></strong><span> Fuentes et al. (2017) lo citan entre sus formaciones; Francois et al. (2024) no encuentran </span><em><span>Nothofagus</span></em><span> en la cuenca de Laguna Verde. El segundo dato no abarca toda la península.</span></p></li><li><p><strong><span>Laguna Redonda.</span></strong><span> Hay divulgación que le atribuye origen fluvial, como a las demás. Se ha seguido a Almanza-Marroquín et al. (2016), que recogen el origen tectónico de Parra (2009).</span></p></li></ul><p><strong><span>Queda por verificar.</span></strong></p><ul><li><p><span>La categoría oficial de amenaza del bosque caducifolio de Concepción: el servidor del Ministerio no respondió.</span></p></li><li><p><span>Los planes de manejo de Nonguén y Hualpén, que no se han leído completos.</span></p></li><li><p><span>La presencia del pitao en Nonguén y las cifras de especies del parque, que proceden de prensa.</span></p></li><li><p><span>El desagüe de Lo Galindo en el Andalién, que no se ha comprobado en un documento técnico.</span></p></li><li><p><span>El estado de Paicaví después de abril de 2026.</span></p></li></ul><p><span>Los conflictos recientes se apoyan sobre todo en prensa, porque aún no hay literatura académica sobre ellos.</span></p><h2 id='referencias'><span>Referencias</span></h2><p><span>Las notas de prensa y las páginas web están enlazadas en el texto. Aquí figura la literatura académica, con el grado de lectura.</span></p><p><strong><span>Consultadas en el texto completo, por secciones</span></strong></p><ul><li><p><span>Almanza-Marroquín, V. et al. (2016). </span><a href='https://doi.org/10.3856/vol44-issue2-fulltext-12'><span>Bases limnológicas para la gestión de los lagos urbanos de Concepción, Chile</span></a><span>. </span><em><span>Latin American Journal of Aquatic Research</span></em><span>, 44(2), 313-326.</span></p></li><li><p><span>Badilla, M. y George-Nascimento, M. (2009). </span><a href='https://doi.org/10.4067/s0718-19572009000200014'><span>Conducta diurna del chungungo </span><em><span>Lontra felina</span></em><span> en dos localidades de la costa de Talcahuano, Chile</span></a><span>. </span><em><span>Revista de Biología Marina y Oceanografía</span></em><span>, 44(2), 409-415.</span></p></li><li><p><span>Catrón, C. y Galindo, J. (2025). </span><a href='https://doi.org/10.12795/ppa.2025.i33.03'><span>La memoria del agua: vida urbana en las lagunas de Concepción (Chile)</span></a><span>. </span><em><span>Proyecto, Progreso, Arquitectura</span></em><span>, 33.</span></p></li><li><p><span>Francois, J. P. et al. (2024). </span><a href='https://dialnet.unirioja.es/descarga/articulo/9706288.pdf'><span>Nuevos datos en torno a la historia paleoambiental del centro-sur de Chile. El registro sedimentario y palinológico del «Humedal Laguna Verde»</span></a><span>. </span><em><span>Revista de Geografía Norte Grande</span></em><span>, 87, 1-22.</span></p></li><li><p><span>Fuentes, G. et al. (2017). </span><a href='https://revistas.udec.cl/index.php/gayana_botanica/article/view/4013'><span>Diversidad taxonómica y genética del sitio prioritario Península de Hualpén</span></a><span>. </span><em><span>Gayana Botánica</span></em><span>, 74(1), 94-110.</span></p></li><li><p><span>Ilabaca, P. (1989). </span><a href='https://revistas.ucsc.cl/index.php/biologiapesquera/article/download/2530/1734/6257'><span>Evolución de la costa de Concepción: el caso de las bahías de Concepción y San Vicente</span></a><span>. </span><em><span>Biología Pesquera</span></em><span>, 18, 29-35.</span></p></li><li><p><span>Mardones, M. y Vidal, C. (2001). </span><a href='http://www.redalyc.org/articulo.oa?id=19608106'><span>La zonificación y evaluación de los riesgos naturales de tipo geomorfológico</span></a><span>. </span><em><span>EURE</span></em><span>, 27(81).</span></p></li><li><p><span>Rojas, C. et al. (2015). </span><a href='https://doi.org/10.4067/S0718-34022015000200010'><span>Patrones de urbanización en la biodiversidad de humedales urbanos en Concepción metropolitano</span></a><span>. </span><em><span>Revista de Geografía Norte Grande</span></em><span>, 61, 181-204.</span></p></li><li><p><span>Rojas, O. et al. (2017). </span><a href='https://doi.org/10.3390/su9020195'><span>Urban growth and flood disasters in the coastal river basin of south-central Chile (1943-2011)</span></a><span>. </span><em><span>Sustainability</span></em><span>, 9(2), 195.</span></p></li></ul><p><strong><span>Consultadas solo en el resumen o la ficha</span></strong></p><ul><li><p><span>Habit, E., Victoriano, P. y Rodríguez-Ruiz, A. (2003). </span><a href='https://investigadores.anid.cl/es/public_search/work?id=114852'><span>Variaciones espacio-temporales del ensamble de peces de un sistema fluvial de bajo orden del centro-sur de Chile</span></a><span>. </span><em><span>Revista Chilena de Historia Natural</span></em><span>, 76(1), 3-14.</span></p></li><li><p><span>Hernández, B. (2023). </span><a href='https://repositorio.udec.cl/handle/11594/11446'><span>Recuperación inicial de vegetación post-incendio forestal en Parque Nacional Nonguén</span></a><span>. Tesis, Universidad de Concepción.</span></p></li><li><p><span>Ibáñez, R. (2025). </span><a href='https://repositorio.udec.cl/handle/11594/13346'><span>Abundancia, distribución y valor socio-ecológico del pingüino de Humboldt en la Península de Hualpén</span></a><span>. Tesis, Universidad de Concepción.</span></p></li><li><p><span>Moreno-Chacón, M. et al. (2018). </span><a href='https://revistas.udec.cl/index.php/gayana_botanica/article/view/3772'><span>Flora vascular de un remanente de bosque esclerófilo mediterráneo costero: Estación de Biología Terrestre de Hualpén</span></a><span>. </span><em><span>Gayana Botánica</span></em><span>, 75(1), 466-481.</span></p></li><li><p><span>Palma, A. et al. (2002). </span><a href='https://doi.org/10.4067/s0717-65382002000200007'><span>Composición de la dieta de </span><em><span>Oncorhynchus mykiss</span></em><span> en el estero Nonguén</span></a><span>. </span><em><span>Gayana</span></em><span>, 66(2).</span></p></li><li><p><span>Pauchard, A. et al. (2006). </span><a href='https://doi.org/10.1016/j.biocon.2005.05.015'><span>Multiple effects of urbanization on the biodiversity of developing countries: the case of a fast-growing metropolitan area (Concepción, Chile)</span></a><span>. </span><em><span>Biological Conservation</span></em><span>, 127(3), 272-281.</span></p></li><li><p><span>Pauchard, A. et al. (2025). </span><a href='https://doi.org/10.1007/978-3-031-82206-3_26'><span>Chile: increasing connectivity for nature and people in highly anthropogenic landscapes</span></a><span>. En </span><em><span>Ecological Connectivity of Forest Ecosystems</span></em><span>, 499-506.</span></p></li><li><p><span>Saavedra, K. (2024). </span><a href='https://repositorio.udec.cl/handle/11594/9725'><span>Evaluación de la fauna vertebrada terrestre en bosques nativos y de exóticas asilvestradas en el Parque Nacional Nonguén</span></a><span>. Tesis, Universidad de Concepción.</span></p></li></ul></div></div>
+</body>
+</html>
